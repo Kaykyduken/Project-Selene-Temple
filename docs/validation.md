@@ -1,5 +1,9 @@
 # Validation log
 
+**Summary.** Accepted: Sun and Earth positions for Malapert Massif, 2026-11-15 to 2026-12-15 (third and fourth checks), and
+the analytic cases of the horizon mask. Not done: comparison of the visibility percentages with NASA PGDA product 69.
+The entries below are kept in the order they were written, so a "pending" note may be resolved by a later entry.
+
 ## V1: Sun and Earth positions (JPL Horizons)
 
 Reference values returned by the Horizons API on 2026-11-14 for the Malapert Massif region centre

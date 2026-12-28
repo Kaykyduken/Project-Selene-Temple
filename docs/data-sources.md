@@ -6,15 +6,15 @@ Owner: Raphaela (track F3). Before a source goes on the site or the project page
 
 | Use | Source | Notes |
 |---|---|---|
-| Terrain, horizon, slope | [LOLA polar adjusted DEMs, NASA PGDA product 90](https://pgda.gsfc.nasa.gov/products/90) (Barker et al. 2023) | Start with the south pole 20 m LDEM. Cite the paper |
-| Quick-start terrain | [LOLA GDR polar (PDS, MIT mirror)](https://imbrium.mit.edu/BROWSE/LOLA_GDR/POLAR/SOUTH_POLE) | LDEM_85S_20M is 60 MB as JP2 |
-| Sun and Earth positions | [JPL Horizons API](https://ssd-api.jpl.nasa.gov/doc/horizons.html) · [manual](https://ssd.jpl.nasa.gov/horizons/manual.html) | Supports user-defined sites on bodies with a rotation model. Exact lunar-surface syntax and rate limits to verify |
-| Validation | [LOLA polar illumination and Earth visibility, NASA PGDA product 69](https://pgda.gsfc.nasa.gov/products/69) (Mazarico et al. 2011) | ~18.6-year averages; validates order of magnitude, not a specific date. Cite the paper |
+| Terrain, horizon, slope | [LOLA polar adjusted DEMs, NASA PGDA product 90](https://pgda.gsfc.nasa.gov/products/90) (Barker et al. 2023) | Alternative terrain source, not used in the current results |
+| Terrain used for the results | [LOLA GDR polar (PDS, MIT mirror)](https://imbrium.mit.edu/BROWSE/LOLA_GDR/POLAR/SOUTH_POLE) | `LDEM_80S_20M` (JP2 plus `.LBL` label), 20 m/pixel. Used for the horizon of the nine regions and of custom points |
+| Sun and Earth positions | [JPL Horizons API](https://ssd-api.jpl.nasa.gov/doc/horizons.html) · [manual](https://ssd.jpl.nasa.gov/horizons/manual.html) | Supports user-defined sites on bodies with a rotation model. Lunar-surface syntax confirmed (see `validation.md`); rate limits not verified |
+| Validation (planned, not compared yet) | [LOLA polar illumination and Earth visibility, NASA PGDA product 69](https://pgda.gsfc.nasa.gov/products/69) (Mazarico et al. 2011) | ~18.6-year averages; validates order of magnitude, not a specific date. Cite the paper |
 | Regions | [USGS down-selected Artemis III candidate landing site navigational grids](https://www.usgs.gov/data/down-selected-artemis-iii-candidate-landing-site-navigational-grids) (DOI 10.5066/P1MEQ6UK) | CC0 |
 | 2D base map | [LROC WAC global mosaic, south polar tile](https://data.lroc.im-ldi.com/lroc/view_rdr_product/WAC_GLOBAL_P900S0000_100M) | 100 m/pixel, 60°S–90°S. Needs conversion to tiles/COG |
 | 3D globe (P1) | [NASA SVS CGI Moon Kit](https://svs.gsfc.nasa.gov/4720) | Optimized for looks, not science |
 
-The 9 Artemis III candidate regions: Peak near Cabeus B, Haworth, Malapert Massif, Mons Mouton Plateau, Mons Mouton, Nobile Rim 1, Nobile Rim 2, de Gerlache Rim 2, Slater Plain. Center coordinates must come from the original source (to verify).
+The 9 Artemis III candidate regions: Peak near Cabeus B, Haworth, Malapert Massif, Mons Mouton Plateau, Mons Mouton, Nobile Rim 1, Nobile Rim 2, de Gerlache Rim 2, Slater Plain. Centres and outlines are computed from the USGS grids by `pipeline/build_sites.py`; each centre is the centre of the area, not a NASA-selected landing point.
 
 ## Python helpers
 

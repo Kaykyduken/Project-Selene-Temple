@@ -27,3 +27,5 @@ All nine site files hold **real** results (`pipeline/build_site.py`, 2027-01-01,
 | `GET /sites` | `sites.json` |
 | `GET /visibility?site=<id>` | The site file |
 | `GET /analyze?lat=&lon=&height=` | Live computation for any point south of 80°S, same format and same period as the regions (needs the DEM and Horizons) |
+| `GET /favorites` | Favorite points saved in `data/favorites.json` on this machine |
+| `PUT /favorites` | Replaces the whole list (up to 12 points) |

@@ -1,14 +1,14 @@
 # Project page text (English)
 
-Draft for the Space Apps submission form. Each section below is one field of the form.
-Items in [brackets] must be filled or confirmed before submitting.
+Project description written for the Space Apps submission form (November 2026). Each section below is one field of the form.
+Items in [brackets] were left open in this copy; the text on the event page may differ.
 AI-assisted: first draft written by Claude (Anthropic), reviewed by the team.
 
 ## Project Name
 
 Selene Temple
 
-(Selene is the Greek Titaness who personifies the Moon. The challenge is "Lunar Landing Site Navigator"; the site and repository still use that name.)
+(Selene is the Greek Titaness who personifies the Moon. The challenge is "Lunar Landing Site Navigator"; some file headers still use that name.)
 
 ## High-Level Project Summary
 
@@ -28,7 +28,7 @@ missing is shown as "no data" instead of being invented.
 
 ## Link to Final Project
 
-https://projeto-de-site-de-explora-o-lunar.vercel.app and the source code: https://github.com/Kaykyduken/Projeto-de-site-de-explora-o-lunar
+https://projeto-de-site-de-explora-o-lunar.vercel.app and the source code: https://github.com/Kaykyduken/Project-Selene-Temple
 
 ## Detailed Project Description
 
@@ -108,7 +108,7 @@ made by the team.
 - JPL Horizons System ephemerides (Sun and Earth positions seen from the lunar surface), NASA/JPL Solar System
   Dynamics.
 - LROC WAC mosaic (Lunar Reconnaissance Orbiter Camera, Arizona State University / NASA), used as the base map.
-- NASA PGDA product 69 (average illumination and Earth visibility), used as a validation reference.
+- NASA PGDA product 69 (average illumination and Earth visibility), planned as a validation reference; no comparison has been recorded yet.
 - NASA SVS CGI Moon Kit color map (texture of the 3D Moon).
 - NASA Image and Video Library (images of the Apollo landings, loaded live in the historic landmarks).
 - NASA NSSDCA Apollo landing site coordinates (historic landmarks).
@@ -123,6 +123,8 @@ made by the team.
 - Complete list with licenses and verification status: `docs/data-sources.md`.
 
 ## Before submitting
+
+Kept as a record of the pre-submission list. The boxes were not updated in this copy.
 
 - [ ] Record the 30 s video (script in `docs/video/demo-script.md`), upload it as Unlisted with `demo.srt` as English captions.
 - [ ] Fill the demo and final project links and open both in a private window.

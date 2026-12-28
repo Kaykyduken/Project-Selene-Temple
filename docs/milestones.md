@@ -2,17 +2,22 @@
 
 Milestones in sequence, without fixed hours: only the order matters. Kayky is the only programmer, so his programming hours (~19 h in total) are what limits scope. Budgets are estimates, not measurements, and assume Claude writes first drafts that Kayky reviews and runs.
 
-## Progress (2026-11-14)
+## Progress (reviewed 2026-12-28)
+
+The event is over: the project placed 11th out of 31. Still open: comparing dates, the comparison with PGDA 69, and any
+team review marked as pending below.
 
 - M1: done with the real WAC mosaic and LOLA DEM
-- M2: done; region positions are real (USGS grids), visibility numbers still fictitious
-- M3: Horizons client validated on Kayky's machine against the reference table; Felipe's independent table still pending
+- M2: done; region positions are real (USGS grids), all nine regions now have real visibility results
+- M3: Horizons client validated on Kayky's machine and matched against raw output of the Horizons web interface (see `validation.md`)
 - M4: horizon mask (`pipeline/horizon.py`) tested with analytic cases and the real 85°S DEM; `pipeline/build_site.py` writes real site files. Real data generated for the 9 regions (2027-01-01, 30 days, hourly). Pending: Alisson's review
 - Favorites: a custom point's result is discarded when another point is clicked, unless it was added to Favorites (up to 12 points, with a marker on the map). With the local API running they are stored in the file `data/favorites.json` on that machine and read when the site opens (`GET`/`PUT /favorites`); without the API the browser's localStorage is used as a fallback
 - Expert download tool: choose which data to download (Sun position, Earth position, terrain horizon, visibility, summary) as CSV or JSON; each item names its origin (JPL Horizons API, LOLA terrain model from NASA PDS, or derived)
 - Custom points: live analysis through the local API (`/analyze`), for demos on the team's machine; the static site shows "no data"
-- M6 (in progress): Educational / Expert toggle with the same numbers; region list doubles as an all-region comparison (sortable Sun % and Earth %); side-by-side comparison of two regions; CSV and JSON download in Expert mode. Educational texts are drafts pending Raphaela's review. Comparing dates is not implemented
+- M6: Educational / Expert toggle with the same numbers; region list doubles as an all-region comparison (sortable Sun % and Earth %); side-by-side comparison of two regions; CSV and JSON download in Expert mode. Educational texts are drafts pending Raphaela's review. Comparing dates is not implemented
 - M5: site panel shows real data with two charts (margin above the terrain over time; 360° terrain panorama with Sun and Earth paths)
+- M7 (partial): Sun and Earth positions validated for Malapert Massif; the PGDA 69 comparison was not done
+- M8: static site deployed on Vercel
 
 ## Anchors (relative to the deadline, Sunday 2026-11-15, 22:00 Brasília)
 
@@ -64,7 +69,9 @@ P0 total: ~14 h. About 5 h left for P1 and surprises.
 3. P1-01 Guided educational tour (1 h)
 4. P1-06 **Site interface in English** (0.5 h, mandatory by the submission rules, done together with M6)
 
-Probably left as PLANNED: favorable-window calendar, landing suitability index, polygon tool, live Horizons query.
+Left as PLANNED: favorable-window calendar, landing suitability index, polygon tool. Live Horizons queries exist only through the local API (`/analyze`).
+
+## Change log
 
 - 2026-11-15: 3D Moon in Educational mode (Three.js, loaded only when opened). Markers of the nine regions are clickable and synced with the list and the panel; the Moon turns to the selected region. The view toggle is hidden in Expert mode. Texture: see `data-sources.md`. Known limit: right at the pole (inside about 88°S) the texture shows radial streaks because of the sphere's UV mapping.
 - 2026-11-15: red border at 80°S on the map and on the 3D Moon marks where custom points can be analysed (terrain model covers 80°S to the pole). A click north of it answers "No data" with or without the API. The blue 80°S grid line was removed so the red one stands alone.

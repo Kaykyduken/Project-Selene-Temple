@@ -1,6 +1,7 @@
 # Official requirements checklist
 
 From the Space Apps "Project Submission Guide" and "Judging & Awards Guide", read on 2026-11-14.
+Kept as a record of the event rules. The boxes were not updated in this copy.
 
 ## Disqualifying if missed
 

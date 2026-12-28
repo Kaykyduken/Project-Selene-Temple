@@ -1,15 +1,20 @@
-# Lunar Landing Site Navigator
+# Selene Temple
+
+**Live site:** https://projeto-de-site-de-explora-o-lunar.vercel.app
 
 Project for the **NASA Space Apps Challenge 2026** (Sorocaba local event), challenge **Lunar Landing Site Navigator**.
+It placed **11th out of 31 projects**.
 
-A web platform to compare landing sites and dates at the lunar south pole. For each site it shows where the **Sun** and the **Earth** are relative to that site's **real horizon** (derived from terrain data). That answers two practical questions: when the site gets sunlight for solar power, and when it has direct line of sight to Earth for communication.
+![Educational mode: 3D Moon with the candidate regions near the south pole](docs/screenshots/educational-3d-moon.jpg)
+
+A web platform to compare landing sites at the lunar south pole. For each site it shows where the **Sun** and the **Earth** are relative to that site's **real horizon** (derived from terrain data). That answers two practical questions: when the site gets sunlight for solar power, and when it has direct line of sight to Earth for communication.
 
 The same calculations serve two modes:
 
 - **Educational mode**: guided, plain-language explanations of light, shadow and Earth visibility at the pole.
 - **Expert mode**: a data panel with the time series, the horizon profile, the parameters used and the exact JPL Horizons query, downloadable as CSV and JSON.
 
-> **Status:** working prototype with real data for the nine Artemis III candidate regions (one 30-day period). See [`docs/milestones.md`](docs/milestones.md) for progress, [`docs/validation.md`](docs/validation.md) for the checks against JPL Horizons and [`docs/project-page.md`](docs/project-page.md) for the submission text.
+> **Status:** working prototype with real data for the nine Artemis III candidate regions (one 30-day period). See [`docs/milestones.md`](docs/milestones.md) for progress, [`docs/validation.md`](docs/validation.md) for the checks against JPL Horizons and [`docs/project-page.md`](docs/project-page.md) for the project description.
 
 ## Team
 
@@ -30,7 +35,20 @@ The same calculations serve two modes:
 - **Guided tour** (first visit, or the "Guided tour" button), **EN | PT** language switch and **5 text sizes**.
   Preferences are kept in the browser (`localStorage`: language, text size, tour seen).
 
-## Planned stack
+![Expert mode: south polar map with the nine regions and the data panel](docs/screenshots/expert-polar-map.jpg)
+
+## Validation and limits
+
+- **Sun and Earth positions:** compared with the JPL Horizons web interface for Malapert Massif over 31 days. The Sun rows
+  are identical to the sixth decimal and the Earth rows match within 0.0005°.
+- **Terrain horizon:** tested against analytic cases (smooth sphere and a 1,000 m wall 10 km away).
+- **Not done yet:** a comparison of the visibility percentages with an independent product, such as NASA PGDA product 69.
+- **Limits:** each result is for the centre point of a region, over one 30-day period (January 2027), and counts a body as
+  visible when the centre of its disc is above the horizon. It is not a mission certification tool.
+
+Details and raw files: [`docs/validation.md`](docs/validation.md).
+
+## Stack
 
 | Layer | Choice |
 |---|---|
@@ -38,17 +56,18 @@ The same calculations serve two modes:
 | 2D polar map | Leaflet + Proj4Leaflet (south polar stereographic) |
 | 3D Moon (Educational mode) | Three.js + NASA CGI Moon Kit texture, with LROC WAC polar detail |
 | API | FastAPI (Python) |
-| Data | Pre-computed JSON and Cloud Optimized GeoTIFF (COG) |
-| Hosting | Static hosting for the site; the demo does not depend on live APIs |
+| Data | Pre-computed JSON for the site; LOLA terrain model (JPEG 2000) read by the Python pipeline |
+| Hosting | Vercel, as a static site; the region results do not depend on live APIs |
 
-## Repository layout (planned)
+## Repository layout
 
 ```
 frontend/      Vite + TypeScript app (map, panels, modes)
-backend/       FastAPI app (/health, /horizons proxy; API keys stay in .env)
+backend/       FastAPI app for local use (/health, /sites, /visibility, /analyze, /favorites)
 pipeline/      Python scripts: fetch Horizons data, compute horizons from LOLA, build JSON
 data/raw/      Large downloads (not versioned)
-docs/          Planning, decisions, data sources and project page text
+docs/          Planning, decisions, data sources, validation and project page text
+scripts/       Windows setup and start scripts
 ```
 
 ## Data sources
@@ -57,7 +76,7 @@ Full list, licenses and verification status in [`docs/data-sources.md`](docs/dat
 
 - LOLA polar digital elevation models (NASA PGDA / PDS), south pole 20 m LDEM
 - JPL Horizons ephemerides (Sun and Earth positions seen from the lunar surface)
-- NASA PGDA product 69 (average illumination and Earth visibility), used for validation
+- NASA PGDA product 69 (average illumination and Earth visibility): planned validation reference, not compared yet
 - USGS grids of the 9 Artemis III candidate regions
 - LROC WAC 100 m mosaic (base map)
 - NASA CGI Moon Kit (3D globe textures)
@@ -68,7 +87,7 @@ In line with the Space Apps rules, this team uses AI as a tool, not as the autho
 
 - **Claude (Anthropic)** helps with planning documents, code drafts on request, code review and explanations.
 - **Google Stitch** was used by Kayky for interface prototyping: it turned the team's paper sketches into high-fidelity mockups that guided the layout and visual style. The mockups are design references only; the values shown in them are placeholders and are not used as data. See [`docs/design-process.md`](docs/design-process.md).
-- Every source file with AI-generated code carries a header comment saying so (`AI-assisted: first draft written by Claude (Anthropic), reviewed by the team.`). Files so far: everything under `frontend/src/`, `frontend/vite.config.ts`, `backend/app/main.py` and everything under `pipeline/`.
+- Every source file with AI-generated code carries a header comment saying so (`AI-assisted: first draft written by Claude (Anthropic), reviewed by the team.`). Files so far: everything under `frontend/src/`, `frontend/vite.config.ts`, `backend/app/main.py`, the scripts under `pipeline/` and `scripts/`.
 - Content marked **"FICTITIOUS DATA"** is placeholder data; missing values are shown as "no data".
 
 ## Live site-analysis tool (custom points)
@@ -112,6 +131,14 @@ use the browser's local storage.
 
 Requirements: Node.js 20.19+ (or 22.12+) and Python 3.10+.
 
+**Windows shortcut.** `scripts/setup-windows.ps1` installs what is missing and prepares the API and the site;
+`scripts/start-windows.ps1` starts both. Download the two LOLA files listed above first if you want custom points.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\setup-windows.ps1
+powershell -ExecutionPolicy Bypass -File scripts\start-windows.ps1
+```
+
 **1. Front end** (map in the browser)
 
 ```bash
@@ -136,12 +163,14 @@ The live analysis tool (section above) needs this API. Without it the site still
 ```bash
 cd pipeline
 pip install -r requirements.txt
-python open_dem.py ../data/raw/dem/LDEM_85S_20M.JP2          # inspect the DEM
+python open_dem.py ../data/raw/dem/LDEM_80S_20M.JP2          # inspect the DEM
+python build_sites.py                                        # region centres and outlines, from the USGS grids
+python build_site.py --all --start 2027-01-01 --days 30      # horizon and visibility of the nine regions (queries JPL Horizons)
 python prepare_basemap.py ../data/raw/moonkit/lroc_color_2k.jpg   # build the web base map (or the WAC polar mosaic)
 python prepare_globe_texture.py ../data/raw/moonkit/lroc_color_2k.jpg   # 4k texture for the 3D Moon (needs the base map above)
 ```
 
-API keys (for example the api.nasa.gov key) go in a local `.env` file, which is never committed. See `.env.example`.
+No API key is needed today. If one is added later (for example for api.nasa.gov), it goes in a local `.env` file, which is never committed. See `.env.example`.
 
 **Languages.** The site opens in English (the language required by the event) and has an **EN | PT** switch at the top for Brazilian Portuguese. The Portuguese texts live in `frontend/src/locales/pt.ts` (interface) and `frontend/public/data/landmarks.pt.json` (historic landmarks); `?lang=pt` in the address opens the site directly in Portuguese. Region names, data-source names and downloaded files stay in English.
 
